@@ -1,0 +1,72 @@
+
+<div class="flex flex-col h-full">
+  <!-- Tabs -->
+  <div class="flex-shrink-0 border-b border-gray-700">
+    <nav class="flex space-x-2 p-2" aria-label="Tabs">
+      <button (click)="selectTab('ai')" [class.bg-indigo-600]="activeTab() === 'ai'" [class.text-white]="activeTab() === 'ai'" [class.text-gray-300]="activeTab() !== 'ai'" [class.hover:bg-gray-700]="activeTab() !== 'ai'" class="px-3 py-2 font-medium text-sm rounded-md flex-1 text-center">
+        {{ translationService.translate('aiAssistant')() }}
+      </button>
+      <button (click)="selectTab('adjust')" [class.bg-indigo-600]="activeTab() === 'adjust'" [class.text-white]="activeTab() === 'adjust'" [class.text-gray-300]="activeTab() !== 'adjust'" [class.hover:bg-gray-700]="activeTab() !== 'adjust'" class="px-3 py-2 font-medium text-sm rounded-md flex-1 text-center">
+        {{ translationService.translate('adjustments')() }}
+      </button>
+       <button (click)="selectTab('layout')" [class.bg-indigo-600]="activeTab() === 'layout'" [class.text-white]="activeTab() === 'layout'" [class.text-gray-300]="activeTab() !== 'layout'" [class.hover:bg-gray-700]="activeTab() !== 'layout'" class="px-3 py-2 font-medium text-sm rounded-md flex-1 text-center">
+        {{ translationService.translate('layout')() }}
+      </button>
+    </nav>
+  </div>
+
+  <!-- Tab Content -->
+  <div class="flex-1 overflow-y-auto">
+    @switch (activeTab()) {
+      @case ('ai') {
+        <div class="flex flex-col h-full">
+          <!-- Chat History -->
+          <div class="flex-1 p-4 space-y-4 overflow-y-auto">
+            @for (message of chatHistory(); track $index) {
+              <div class="flex" [class.justify-end]="message.role === 'user'">
+                <div class="p-3 rounded-lg max-w-xs" [class.bg-indigo-600]="message.role === 'user'" [class.text-white]="message.role === 'user'" [class.bg-gray-700]="message.role === 'model'">
+                  <p class="text-sm">{{ message.text }}</p>
+                </div>
+              </div>
+            }
+            @if(isProcessing()) {
+              <div class="flex justify-start">
+                  <div class="p-3 rounded-lg max-w-xs bg-gray-700 flex items-center space-x-2">
+                    <div class="w-2 h-2 bg-gray-400 rounded-full animate-pulse [animation-delay:-0.3s]"></div>
+                    <div class="w-2 h-2 bg-gray-400 rounded-full animate-pulse [animation-delay:-0.15s]"></div>
+                    <div class="w-2 h-2 bg-gray-400 rounded-full animate-pulse"></div>
+                  </div>
+              </div>
+            }
+          </div>
+          <!-- Chat Input -->
+          <div class="flex-shrink-0 p-4 border-t border-gray-700">
+            <div class="relative">
+              <input type="text"
+                [ngModel]="chatInput()"
+                (ngModelChange)="chatInput.set($event)"
+                (keydown.enter)="sendChatMessage()"
+                [placeholder]="translationService.translate('askAi')()"
+                class="w-full pl-3 pr-20 py-2 bg-gray-900 border border-gray-600 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
+                [disabled]="isProcessing()">
+              <div class="absolute inset-y-0 right-0 flex items-center pr-2">
+                <button (click)="startDictation()" [title]="translationService.translate('micInfo')()" class="p-2 text-gray-400 hover:text-white rounded-full hover:bg-gray-700" [disabled]="isProcessing()">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                </button>
+                 <button (click)="sendChatMessage()" class="p-2 text-gray-400 hover:text-white rounded-full hover:bg-gray-700" [disabled]="isProcessing() || !chatInput()">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+      @case ('adjust') {
+        <div class="p-4 text-center text-gray-400">Adjustment controls (sliders for brightness, contrast, etc.) would go here.</div>
+      }
+      @case ('layout') {
+        <div class="p-4 text-center text-gray-400">Layout controls (crop, resize, bleed) would go here.</div>
+      }
+    }
+  </div>
+</div>

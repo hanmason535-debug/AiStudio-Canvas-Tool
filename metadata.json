@@ -1,0 +1,8 @@
+{
+  "name": "PrintPerfect AI",
+  "description": "An AI-powered web tool for preparing print-ready images. Users can upload images, perform complex edits via a chat interface or manual controls, and export production-ready files.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

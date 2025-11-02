@@ -1,0 +1,27 @@
+
+<div class="flex-shrink-0 flex items-center justify-between p-2 bg-gray-800/50 border-t border-gray-700">
+  <div class="flex items-center space-x-2">
+    <button (click)="reset()" [disabled]="!isImageLoaded()"
+            class="px-3 py-2 text-sm font-medium text-gray-300 bg-gray-700/50 rounded-md hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed">
+      {{ translationService.translate('reset')() }}
+    </button>
+    <button (click)="toggleBeforeAfter()" [disabled]="!isImageLoaded()"
+            class="px-3 py-2 text-sm font-medium text-gray-300 bg-gray-700/50 rounded-md hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed">
+      {{ translationService.translate('beforeAfter')() }}
+    </button>
+  </div>
+  <div class="flex items-center space-x-2">
+    <button (click)="downloadProof()" [disabled]="!isImageLoaded()"
+            class="px-3 py-2 text-sm font-medium text-gray-300 bg-gray-700/50 rounded-md hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed">
+      {{ translationService.translate('exportProof')() }}
+    </button>
+    <button (click)="exportProduction()" [disabled]="!isImageLoaded()"
+            class="px-3 py-2 text-sm font-medium text-gray-300 bg-gray-700/50 rounded-md hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed">
+      {{ translationService.translate('exportProd')() }}
+    </button>
+    <button (click)="addToOrder()" [disabled]="!isImageLoaded()"
+            class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-md hover:bg-indigo-700 disabled:bg-indigo-900 disabled:cursor-not-allowed">
+      {{ translationService.translate('addToOrder')() }}
+    </button>
+  </div>
+</div>

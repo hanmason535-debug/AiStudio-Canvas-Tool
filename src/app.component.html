@@ -1,0 +1,18 @@
+
+@if (currentUser()) {
+  <div class="flex flex-col h-screen font-sans">
+    <app-header></app-header>
+    <main class="flex flex-1 overflow-hidden">
+      <app-left-panel class="w-72 flex-shrink-0 bg-gray-800/50 border-r border-gray-700"></app-left-panel>
+      <div class="flex-1 flex flex-col bg-gray-900">
+        <app-canvas-view class="flex-1"></app-canvas-view>
+        <app-bottom-bar></app-bottom-bar>
+      </div>
+      <app-right-panel class="w-80 flex-shrink-0 bg-gray-800/50 border-l border-gray-700"></app-right-panel>
+    </main>
+  </div>
+} @else {
+  <div class="flex items-center justify-center h-screen">
+    <app-auth></app-auth>
+  </div>
+}
